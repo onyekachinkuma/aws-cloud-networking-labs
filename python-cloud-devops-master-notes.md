@@ -1264,4 +1264,245 @@ These commands retrieve information; they do not create, modify or delete AWS re
 
 ---
 
-End of Python Cloud/DevOps Master Learning Notes.
+
+---
+
+# PART 11: PYTHON FILE HANDLING AND LOG MONITORING
+
+## 64. Reading Files with `with open()`
+
+Python can read information stored in files. In Cloud/DevOps, log files are important because they contain information about what is happening on a server or application.
+
+Example:
+
+```python
+with open("server.log", "r") as file:
+    for line in file:
+        print(line.strip())
+
+
+```
+
+## 65. Filtering Log Messages
+
+A server log may contain different message types:
+
+- `INFO`: General information.
+- `ERROR`: Something has failed.
+- `WARNING`: Something may need attention.
+
+We can use `if` and `elif` to display only the messages we need.
+
+Example:
+
+```python
+with open("server.log", "r") as file:
+    for line in file:
+        if "ERROR" in line:
+            print(line.strip())
+        elif "WARNING" in line:
+            print(line.strip())
+
+```
+
+## 66. Counting Errors and Warnings
+
+We can use counters to find out how many errors and warnings are in a log file.
+
+Example:
+
+```python
+error_count = 0
+warning_count = 0
+
+with open("server.log", "r") as file:
+    for line in file:
+        if "ERROR" in line:
+            error_count += 1
+            print(line.strip())
+        elif "WARNING" in line:
+            warning_count += 1
+            print(line.strip())
+
+print("Total errors:", error_count)
+print("Total warnings:", warning_count)
+
+```
+
+## 67. Generating an Alert
+
+A monitoring script should do more than display messages. It can also alert us when errors are found.
+
+Example:
+
+```python
+if error_count > 0:
+    print("ALERT: Errors detected! Check the server.log.")
+else:
+    print("No errors detected.")
+
+```
+
+Explanation:
+
+- `if` checks whether the error count is greater than zero.
+- `>` means greater than.
+- If errors exist, Python displays an alert.
+- `else` runs when no errors are found.
+
+This is a basic example of automated monitoring logic.
+
+## 68. Our Practical Log File
+
+We created `server.log` containing INFO, ERROR and WARNING messages.
+
+Our Python script was named `log_file_monitor.py`.
+
+It read the file, displayed ERROR and WARNING messages, counted each type and generated an alert when errors were present.
+
+## 69. Testing a Clean Log File
+
+We also created `server_clean.log` to test the script with a different set of messages.
+
+The test produced:
+
+```text
+Total errors: 0
+Total warnings: 1
+No errors detected.
+
+```
+
+## 70. Testing a New Server Error
+
+We added another ERROR message to the original log file:
+
+```bash
+echo "2026-12-02 05:25:00 ERROR Failed to restart web service" >> server.log
+
+```
+
+The `>>` operator appends new content to the end of a file without replacing its existing content.
+
+When we ran the script again, it detected the additional ERROR message.
+
+Our final results were:
+
+- Total errors: 3
+- Total warnings: 2
+- Alert: Errors detected! Check the server.log.
+
+The script reads the log file each time it runs. This means the counters reflect the messages currently stored in the file.
+
+## 71. Why Log Monitoring Matters in Cloud/DevOps
+
+Log monitoring is useful because Cloud and DevOps engineers need to:
+
+- Investigate application failures.
+- Identify database connection problems.
+- Monitor CPU and disk warnings.
+- Detect service restart failures.
+- Understand what happened during an incident.
+
+This practical introduced the basic logic behind a simple log-monitoring tool.
+
+
+# PART 12: AI PROMPT ENGINEERING FOR CLOUD/DEVOPS
+
+## 72. Why AI Prompt Engineering Is Part of This Roadmap
+
+AI Prompt Engineering is a supporting skill that helps us use AI tools effectively while learning and working in Cloud/DevOps.
+
+We will practise using AI to:
+
+- Explain Linux commands and Python code.
+- Troubleshoot errors and understand their causes.
+- Review scripts and suggest improvements.
+- Generate clear technical documentation.
+- Understand AWS services and infrastructure concepts.
+- Plan automation workflows and API integrations.
+
+## 73. A Good Prompt Structure
+
+A useful prompt should provide:
+
+1. Role: Tell the AI what role to take.
+2. Context: Explain what you are working on.
+3. Task: State exactly what you need.
+4. Constraints: Explain what the AI should avoid or consider.
+5. Expected result: Describe how you want the answer presented.
+
+## 74. Practical Example: Using AI to Understand Log Monitoring
+
+During our Python log-monitoring practical, we used a prompt that explained:
+
+- Our role as a beginner learning Python for Cloud/DevOps.
+- The script name: log_file_monitor.py.
+- The log file: server.log.
+- The task: explain with open(), for loops, if/elif conditions, counters and alerts.
+- The requirement: use beginner-friendly explanations and give an exercise without immediately showing the solution.
+
+This approach gave the AI enough context to explain the actual code we were learning.
+
+## 75. Verify AI-Generated Answers
+
+AI can make mistakes. We must not assume every command, explanation or code example is correct.
+
+Before using an AI suggestion:
+
+- Read and understand the suggested code.
+- Check that file paths and filenames are correct.
+- Run Python code and examine the output.
+- Compare actual results with expected results.
+- Check commands before executing them.
+- Never run commands that create, modify or delete cloud resources without understanding them and obtaining approval.
+
+AI should support our learning and troubleshooting. It should not replace our own understanding or verification.
+
+# PART 13: UPDATED LEARNING CHECKPOINT
+
+## 76. Current Python Learning Progress
+
+Completed practical topics include:
+
+- Python variables, data types and operators.
+- Conditions and decision-making.
+- JSON data and dictionaries.
+- Functions and error handling.
+- Lists, tuples and sets.
+- File handling with with open().
+- Reading files and searching for keywords.
+- Log monitoring using server.log.
+- Filtering ERROR and WARNING messages.
+- Counting errors and warnings.
+- Generating alerts when errors are detected.
+
+Our current log-monitoring script is log_file_monitor.py.
+
+## 77. AI Prompt Engineering Progress
+
+AI Prompt Engineering is a mandatory supporting track.
+
+We have practised:
+- Giving AI a clear role and context.
+- Writing specific instructions.
+- Requesting beginner-friendly explanations.
+- Using AI to understand Python code.
+- Verifying AI-generated code and commands.
+
+We will continue integrating these skills into future lessons.
+
+## 78. Next Learning Steps
+
+Our next Python lessons will build on the practical work already completed:
+
+1. Strengthen Python loops and automation.
+2. Learn Python modules and packages.
+3. Begin Python for AWS using Boto3.
+4. Continue with REST APIs, JSON and Python requests.
+
+The main Cloud/DevOps roadmap remains in its original order:
+
+Linux/Git/Bash → AWS fundamentals/AWS CLI → Python/Boto3 → REST APIs/JSON/requests → Terraform → Docker/ECR → GitHub Actions/webhooks → Kubernetes/API → CloudWatch.
+
+The additional portfolio skills, including keyless GitHub Actions access, remote Linux administration and AI-assisted automation, remain supporting tracks.
