@@ -1506,3 +1506,216 @@ The main Cloud/DevOps roadmap remains in its original order:
 Linux/Git/Bash → AWS fundamentals/AWS CLI → Python/Boto3 → REST APIs/JSON/requests → Terraform → Docker/ECR → GitHub Actions/webhooks → Kubernetes/API → CloudWatch.
 
 The additional portfolio skills, including keyless GitHub Actions access, remote Linux administration and AI-assisted automation, remain supporting tracks.
+# PART 14: PYTHON LOOPS, AUTOMATION AND SERVICE MONITORING
+
+## 79. Learning Objectives
+
+In this lesson, I used Python loops to build a service-monitoring simulation.
+
+I learned to:
+
+- Use a for loop to check multiple services.
+- Store service names and statuses in a dictionary.
+- Use a while loop to retry unavailable services.
+- Use break to stop retrying when a service is available.
+- Combine for and while loops.
+- Count healthy and failed services.
+- Display a monitoring summary.
+- Distinguish services, checks, retry attempts and failures.
+
+## 80. Understanding the for Loop
+
+A for loop repeats instructions for every item in a collection.
+
+Example:
+
+    servers = ["web-server", "database", "payment-api"]
+
+    for server in servers:
+        print(f"Checking {server}")
+
+The loop visits each server one at a time and prints its name.
+
+## 81. Understanding the while Loop
+
+A while loop repeats instructions as long as its condition remains True.
+
+Example:
+
+    attempt = 1
+
+    while attempt <= 3:
+        print(f"Checking attempt {attempt}")
+        attempt += 1
+
+The attempt variable increases by one each time. This allows the loop to stop after three attempts.
+## 82. Understanding break
+
+The break statement immediately stops the loop in which it is used.
+
+In our monitoring script:
+
+    if status == "available":
+        print(f"{service} is healthy")
+        healthy_count += 1
+        break
+
+When a service is available, break stops the while loop. Python then moves to the next service in the outer for loop.
+
+## 83. Combining for and while Loops
+
+Our monitoring script uses two loops:
+
+- The for loop visits each service in the dictionary.
+- The while loop retries a service when it is unavailable.
+
+The for loop handles multiple services, while the while loop handles retry attempts for each service.
+
+## 84. Counting Healthy and Failed Services
+
+We use counters to keep track of service health.
+
+    healthy_count = 0
+    failed_count = 0
+
+When a service is available:
+
+    healthy_count += 1
+
+When a service remains unavailable after three attempts:
+
+    failed_count += 1
+
+We use len(services) to calculate the total number of services.
+
+## 85. Understanding Services, Checks and Failures
+
+These terms mean different things:
+
+- Total services: the number of services being monitored.
+- Total checks: the number of times the monitoring script checks services.
+- Failed attempts: individual checks where a service is unavailable.
+- Failed services: the number of services that remain unavailable after retries.
+
+For example, if four services are monitored, two are healthy and two remain unavailable:
+
+- Total services: 4
+- Total checks: 8
+- Failed attempts: 6
+- Failed services: 2
+
+An unavailable service can produce three failed attempts but still counts as only one failed service.
+
+# PART 14: PYTHON LOOPS AND SERVICE MONITORING AUTOMATION
+
+## 86. Multiple Service Monitoring Practical
+
+We created `multi_service_monitor_section86.py` in our Python learning directory.
+
+The script uses a dictionary to store multiple services and their statuses.
+
+It combines:
+- A for loop to visit each service.
+- A while loop to retry unavailable services.
+- An if/else condition to check service status.
+- A break statement to stop retrying when a service is available.
+- Counters to track healthy and failed services.
+
+Our test contained four services:
+
+- web-server: available
+- database: unavailable
+- payment-api: available
+- storage: unavailable
+
+Expected monitoring summary:
+
+- Total services checked: 4
+- Healthy services: 2
+- Failed services: 2
+
+The two unavailable services each received three attempts.
+
+This practical demonstrates how Python can simulate monitoring multiple services.
+
+## 87. Database Recovery Monitoring Practical
+
+We created `service_recovery_monitor.py` in our Python learning directory.
+
+The script uses a list to simulate changes in database availability:
+
+    database_checks = [
+        "unavailable",
+        "unavailable",
+        "available"
+    ]
+
+The while loop performs up to three health checks.
+
+The script:
+- Checks the database status.
+- Prints a warning when the database is unavailable.
+- Increases the attempt counter.
+- Uses break when the database becomes available.
+- Generates a final monitoring report.
+
+Our test produced:
+
+- Total health checks: 3
+- Final database status: available
+- Result: Database recovered successfully.
+
+This is a simulation using predefined statuses. A real monitoring system would need to perform actual health checks against the database.
+
+## 88. AI Prompt Engineering Practical
+
+We used AI to explain our `service_recovery_monitor.py` script.
+
+Our prompt instructed the AI to act as a senior Python Cloud/DevOps engineer and a patient beginner-level tutor.
+
+We asked it to explain:
+
+1. What each variable does.
+2. How the Python list works.
+3. How the while loop works.
+4. How the if/else conditions work.
+5. How break detects database recovery.
+6. How the final monitoring report is generated.
+
+We also instructed the AI not to rewrite the entire script and to use beginner-friendly explanations.
+
+### What I learned about prompt structure
+
+A useful technical prompt can include:
+
+- Role: Who the AI should act as.
+- Context: What I am learning.
+- Task: What I want the AI to explain.
+- Constraints: What the AI should avoid.
+- Output requirements: How the explanation should be presented.
+
+AI explanations are useful for learning and troubleshooting, but I should still verify the explanation against my actual Python code and test results.
+
+## 89. Python Loops Learning Checkpoint
+
+I have completed practical exercises covering:
+
+- for loops.
+- while loops.
+- break statements.
+- Combining for and while loops.
+- Monitoring multiple services.
+- Counting healthy and failed services.
+- Understanding monitoring attempts and service failures.
+- Simulating database recovery.
+- Using AI prompts to understand Python automation scripts.
+
+### Next learning stage
+
+Continue with Python modules and packages before progressing towards:
+
+- Python automation for AWS using Boto3.
+- REST APIs.
+- JSON and HTTP requests.
+
+The main Cloud/DevOps roadmap remains unchanged. AI Prompt Engineering continues as a supporting learning track alongside the technical lessons.
